@@ -1,24 +1,34 @@
-function addTask() {
-    let input = document.getElementById("taskInput");
-    let text = input.value.trim();
+const input = document.getElementById("taskInput");
+const addBtn = document.getElementById("addBtn");
+const list = document.getElementById("taskList");
+
+addBtn.addEventListener("click", () => {
+    const text = input.value.trim();
     if (text === "") return;
 
-    let li = document.createElement("li");
-    li.innerHTML = `
-        <span class="title">${text}</span>
-        <button onclick="doneTask(this)">Hoàn thành</button>
-        <button onclick="deleteTask(this)">Xóa</button>
-    `;
-    document.getElementById("taskList").appendChild(li);
+    const li = document.createElement("li");
+
+    const title = document.createElement("span");
+    title.textContent = text;
+
+    const doneBtn = document.createElement("button");
+    doneBtn.textContent = "Hoàn thành";
+
+    const delBtn = document.createElement("button");
+    delBtn.textContent = "Xóa";
+
+    doneBtn.addEventListener("click", () => {
+        title.style.textDecoration = "line-through";
+    });
+
+    delBtn.addEventListener("click", () => {
+        li.remove();
+    });
+
+    li.appendChild(title);
+    li.appendChild(doneBtn);
+    li.appendChild(delBtn);
+    list.appendChild(li);
 
     input.value = "";
-}
-
-function doneTask(btn) {
-    let span = btn.parentElement.querySelector(".title");
-    span.style.textDecoration = "line-through";
-}
-
-function deleteTask(btn) {
-    btn.parentElement.remove();
-}
+});
